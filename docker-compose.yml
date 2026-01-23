@@ -4,20 +4,20 @@ name: 'task_manager'
 services:
   frontend:
     build:
-      context: ../task_manager
+      context: ../task_manager_frontend_ci_cd_frontend
       dockerfile:  Dockerfile.dev
     restart: unless-stopped
     ports:
       - "3001:3001"
     volumes:
-      - ../task_manager:/app
+      - ../task_manager_frontend_ci_cd_frontend:/app
       - /app/node_modules
     environment:
       - NODE_ENV=development
     depends_on:
       - api
     env_file:
-      - ../task_manager/.env.local
+      - ../task_manager_frontend_ci_cd_frontend/.env.local
     command: ["npm", "run", "dev"]
   api:
     build:
