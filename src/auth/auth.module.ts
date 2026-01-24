@@ -10,12 +10,15 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 
 export const jwtConfigAsync: JwtModuleAsyncOptions = {
   imports: [ConfigModule],
-  useFactory: async (configService: ConfigService) => ({
-    secret: configService.get<string>('JWT_SECRET_KEY'),
-    signOptions: {
-      expiresIn: configService.get<string>('EXPIRATION_IN_DAYS') + 'd',
-    },
-  }),
+  useFactory: async (configService: ConfigService) => {
+    const expirationInDays = configService.get<number>('EXPIRATION_IN_DAYS', 7);
+    return {
+      secret: configService.get<string>('JWT_SECRET_KEY'),
+      signOptions: {
+        expiresIn: `${expirationInDays}d`,
+      },
+    };
+  },
   inject: [ConfigService],
 };
 @Module({
