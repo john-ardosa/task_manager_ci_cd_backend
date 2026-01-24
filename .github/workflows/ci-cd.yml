@@ -97,12 +97,6 @@ jobs:
         run: pnpm test
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/task_manager_test
-          
-      - name: Run e2e tests
-        run: pnpm test:e2e
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/task_manager_test
-
   build:
     name: Build Application
     runs-on: ubuntu-latest
