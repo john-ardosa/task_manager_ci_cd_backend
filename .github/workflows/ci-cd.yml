@@ -80,7 +80,7 @@ jobs:
       - name: Get pnpm store directory
         shell: bash
         run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+          echo "STORE_PATH=$(pnpm store path --silent || echo ~/.pnpm-store)" >> $GITHUB_ENV
           
       - name: Setup pnpm cache
         uses: actions/cache@v4
@@ -117,7 +117,7 @@ jobs:
       - name: Get pnpm store directory
         shell: bash
         run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+          echo "STORE_PATH=$(pnpm store path --silent || echo ~/.pnpm-store)" >> $GITHUB_ENV
           
       - name: Setup pnpm cache
         uses: actions/cache@v4
