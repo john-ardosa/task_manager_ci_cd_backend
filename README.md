@@ -25,8 +25,8 @@ This project runs a **frontend (Vite)**, **backend (NestJS)**, and **PostgreSQL 
 
 ```bash
 /project-root
-  ├── task_manager          # Frontend (Vite)
-  ├── task_manager_backend  # Backend (NestJS, docker-compose lives here)
+  ├── task_manager_ci_cd_frontend          # Frontend (Vite)
+  ├── task_manager_ci_cd_backend  # Backend (NestJS, docker-compose lives here)
 ```
 
 2️⃣ **Create `.env.local` files**
@@ -37,7 +37,7 @@ This project runs a **frontend (Vite)**, **backend (NestJS)**, and **PostgreSQL 
   VITE_API_ENDPOINT=http://api:3000
   ```
 
-- **Backend: `task_manager_backend/.env.local`**
+- **Backend: `task_manager_ci_cd_backend/.env.local`**
 
   ```env
   DB_HOST=db
@@ -53,8 +53,8 @@ This project runs a **frontend (Vite)**, **backend (NestJS)**, and **PostgreSQL 
 3️⃣ **(Optional but recommended) Install local `node_modules` for editor tooling:**
 
   ```bash
-  cd task_manager && pnpm i
-  cd ../task_manager_backend && pnpm i
+  cd task_manager_ci_cd_frontend && pnpm i
+  cd ../task_manager_ci_cd_backend && pnpm i
   ```
 
 This gives you autocompletion, ESLint, and TS type checking locally.
